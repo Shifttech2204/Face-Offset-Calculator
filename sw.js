@@ -1,4 +1,4 @@
-const CACHE='face-offsets-step4-v2';
+const CACHE='face-offsets-step4-v11-test';
 const ASSETS=['./index.html','./trial.js','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('face-offsets-step4-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
